@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Mansha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #F5E6D8;
+      --text-main: #4A2C2A;
+      --accent-red: #8B2635;
+      --gold: #D4AF37;
+      --night-bg: #0D1B2A;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    .serif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .screen {
+      min-height: 100vh;
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      text-align: center;
+      animation: fadeIn 0.8s ease;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn {
+      margin-top: 25px;
+      padding: 12px 36px;
+      background-color: var(--accent-red);
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-family: 'Cairo', sans-serif;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+      box-shadow: 0 6px 18px rgba(139, 38, 53, 0.25);
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      background-color: #6e1c28;
+    }
+
+    .subtitle {
+      letter-spacing: 3px;
+      font-size: 0.85rem;
+      color: var(--accent-red);
+      margin-bottom: 10px;
+    }
+
+    .title-main {
+      font-size: clamp(2.3rem, 6vw, 3.8rem);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .countdown-container {
+      display: flex;
+      gap: 15px;
+      margin: 30px 0;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .time-circle {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 1.5px solid var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.4);
+    }
+
+    .time-circle span {
+      font-size: 1.6rem;
+      font-weight: 700;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .time-circle small {
+      font-size: 0.75rem;
+    }
+
+    .gift-box {
+      font-size: 7rem;
+      cursor: pointer;
+      animation: bounce 1.8s infinite;
+      user-select: none;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .big-name {
+      font-size: clamp(3rem, 9vw, 6rem);
+      letter-spacing: 6px;
+      color: var(--text-main);
+      margin: 10px 0;
+    }
+
+    .love-note {
+      max-width: 600px;
+      font-size: 1.15rem;
+      line-height: 1.9;
+      margin: 15px auto 20px;
+    }
+
+    .gallery-title {
+      font-size: 1.6rem;
+      margin: 20px 0 15px;
+      color: var(--accent-red);
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 25px;
+      max-width: 950px;
+      width: 100%;
+      margin: 15px auto 30px;
+    }
+
+    .polaroid {
+      background: #fff;
+      padding: 15px 15px 22px;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+      transition: transform 0.3s ease;
+    }
+
+    .polaroid:hover {
+      transform: translateY(-6px) rotate(-1deg);
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 6px;
+      display: block;
+      border: 1px solid #f0f0f0;
+    }
+
+    .polaroid p {
+      margin-top: 14px;
+      font-size: 0.98rem;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .night-screen {
+      background: radial-gradient(circle at center, #1B263B 0%, #0D1B2A 100%);
+      color: #fff;
+    }
+
+    .heart-svg {
+      width: 240px;
+      height: 240px;
+      filter: drop-shadow(0 0 15px rgba(255, 130, 130, 0.8));
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    .wish-screen {
+      background: linear-gradient(180deg, #1B263B 0%, #8B2635 100%);
+      color: #fff;
+    }
+
+    .cake-emoji {
+      font-size: 6rem;
+      margin: 15px 0;
+      filter: drop-shadow(0 0 20px rgba(255, 220, 100, 0.6));
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الشاشة 1: العد التنازلي -->
+  <section id="screen-1" class="screen active">
+    <p class="subtitle serif">A CELEBRATION OF LOVE</p>
+    <h1 class="title-main serif">Mansha Happy birthday 🎂❤️</h1>
+    <p>December 31</p>
+
+    <div class="countdown-container">
+      <div class="time-circle"><span id="days">00</span><small>أيام</small></div>
+      <div class="time-circle"><span id="hours">00</span><small>ساعات</small></div>
+      <div class="time-circle"><span id="minutes">00</span><small>دقائق</small></div>
+      <div class="time-circle"><span id="seconds">00</span><small>ثواني</small></div>
+    </div>
+
+    <button class="btn" onclick="goToScreen(2)">افتحي</button>
+  </section>
+
+  <!-- الشاشة 2: صندوق الهدية -->
+  <section id="screen-2" class="screen">
+    <div class="gift-box" onclick="goToScreen(3)">🎁</div>
+    <h2 style="margin-top: 15px;">مفاجأة ليكي يا Manosha</h2>
+    <p style="margin-top: 8px;">اضغطي على الهدية عشان تفتحيها</p>
+    <button class="btn" onclick="goToScreen(3)">افتحي</button>
+  </section>
+
+  <!-- الشاشة 3: التهنئة الرئيسية + ألبوم الصور -->
+  <section id="screen-3" class="screen">
+    <p class="subtitle serif">HAPPY BIRTHDAY</p>
+    <h1 class="big-name serif">MANOSHA</h1>
+    <p class="love-note">
+      كل سنة وإنتِ طيبة يا Manosha وأقرب واحدة لقلبي، ربنا يديمك نعمة في حياتي ويسعد أيامك دايماً.
+      دي شوية ذكريات حلوة لينا سوا ❤️
+    </p>
+
+    <h3 class="gallery-title">ذكرياتنا 📸</h3>
+
+    <div class="photo-grid">
+      <div class="polaroid">
+        <img src="WhatsApp Image 2026-12-30 at 7.15.28 AM.jpeg" alt="ذكرى 1">
+        <p>ربنا يديمنا سوا دايماً 🌸</p>
+      </div>
+      <div class="polaroid">
+        <img src="WhatsApp Image 2026-12-30 at 7.21.28 AM.jpeg" alt="ذكرى 2">
+        <p>ضحكتنا اللي مابتخلصش ❤️</p>
+      </div>
+      <div class="polaroid">
+        <img src="WhatsApp Image 2026-12-30 at 7.21.49 AM.jpeg" alt="ذكرى 3">
+        <p>أحلى ذكريات لينا ✨</p>
+      </div>
+    </div>
+
+    <button class="btn" onclick="goToScreen(4)">كمّلي يا جميلة ←</button>
+  </section>
+
+  <!-- الشاشة 4: القلب المضيء -->
+  <section id="screen-4" class="screen night-screen">
+    <svg class="heart-svg" viewBox="0 0 100 100">
+      <path d="M50 88 C20 65, 5 45, 18 25 C28 10, 45 15, 50 28 C55 15, 72 10, 82 25 C95 45, 80 65, 50 88 Z"
+            fill="none" stroke="#ff9a9e" stroke-width="2" />
+      <circle cx="50" cy="28" r="2" fill="#fff" />
+      <circle cx="18" cy="25" r="2" fill="#fff" />
+      <circle cx="82" cy="25" r="2" fill="#fff" />
+      <circle cx="50" cy="88" r="2.5" fill="#fff" />
+    </svg>
+    <p style="font-size: 1.3rem; margin-top: 20px;">كل سنه وانتي اغلى الناس عندي يامنوشتي ♥</p>
+    <button class="btn" onclick="goToScreen(5)">المفاجأة الأخيرة</button>
+  </section>
+
+  <!-- الشاشة 5: التورتة والأغنية -->
+  <section id="screen-5" class="screen wish-screen">
+    <h1 class="title-main serif">Make a Wish</h1>
+    <div class="cake-emoji">🎂</div>
+    <p class="love-note" style="color: #fff;">
+      اتمني أمنية حلوة للسنين الجاية، كل سنة وإنتِ منورة الدنيا بضحكتك!
+    </p>
+
+    <audio id="bg-music" controls preload="metadata" style="margin-top: 15px; border-radius: 30px; width: min(340px, 90vw);">
+      <source src="Whatsapp Audio 2026-12-30 at 7.46.00 AM.mpeg" type="audio/mpeg">
+    </audio>
+  </section>
+
+  <script>
+    function goToScreen(num) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-' + num).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const targetDate = new Date("December 31, 2026 00:00:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        document.getElementById("days").innerText = "00";
+        document.getElementById("hours").innerText = "00";
+        document.getElementById("minutes").innerText = "00";
+        document.getElementById("seconds").innerText = "00";
+        return;
+      }
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById("days").innerText = String(d).padStart(2, '0');
+      document.getElementById("hours").innerText = String(h).padStart(2, '0');
+      document.getElementById("minutes").innerText = String(m).padStart(2, '0');
+      document.getElementById("seconds").innerText = String(s).padStart(2, '0');
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
